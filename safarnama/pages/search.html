@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Your Journey | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/search.css">
+</head>
+
+<body data-page="home">
+  <div class="page">
+    <header class="header"></header>
+    <main class="search-main">
+      <svg class="trail" viewBox="0 0 360 140" fill="none">
+        <path d="M0 120C90 150 150 60 230 90S320 80 335 45" stroke="currentColor" stroke-width="3"
+          stroke-dasharray="9 9" />
+        <path fill="#fb6a0a"
+          d="M338 4a16 16 0 0 0-16 16c0 12 16 26 16 26s16-14 16-26a16 16 0 0 0-16-16zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" />
+      </svg>
+      <img class="bus-art" src="../assets/images/bus.png" alt="">
+      <div class="container">
+        <h1>Plan Your Journey</h1>
+        <p class="sub">Find the best route from your starting point to your destination</p>
+        <form class="search-bar" id="searchForm">
+          <div class="box" data-icon="pin">
+            <div><label for="from">From</label><input id="from" list="places" placeholder="Starting point"
+                autocomplete="off"></div><button type="button" class="clear" data-clear="from"
+              aria-label="Clear From">×</button>
+          </div>
+          <div class="box" data-icon="pin"><button type="button" class="swap" id="swap" aria-label="Swap From and To"
+              data-icon="swap"></button>
+            <div><label for="to">To</label><input id="to" list="places" placeholder="Destination" autocomplete="off">
+            </div><button type="button" class="clear" data-clear="to" aria-label="Clear To">×</button>
+          </div>
+          <div class="box" data-icon="scale">
+            <div><label for="preference">Journey Preference</label>
+              <select id="preference">
+                <option value="balanced">Balanced</option>
+                <option value="cheapest">Cheapest (Student Budget)</option>
+                <option value="beginner_safe">Beginner Safe (First-Time)</option>
+                <option value="fastest">Fastest</option>
+                <option value="comfort">Comfort</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Find Routes →</button>
+        </form>
+        <datalist id="places"></datalist>
+        <p class="error" id="error" role="alert" hidden></p>
+        <h2 class="popular">Popular Rural &amp; Student Routes</h2>
+        <div class="chips">
+          <button type="button" class="chip" data-from="Bhawarkuan, Indore" data-to="Khargone">Bhawarkuan, Indore →
+            Khargone</button>
+          <button type="button" class="chip" data-from="Indore" data-to="Kasrawad">Indore → Kasrawad</button>
+          <button type="button" class="chip" data-from="Indore" data-to="Maheshwar">Indore → Maheshwar</button>
+          <button type="button" class="chip" data-from="Indore" data-to="Dewas">Indore → Dewas</button>
+          <button type="button" class="chip" data-from="Khargone" data-to="Indore">Khargone → Indore</button>
+        </div>
+      </div>
+      <img class="scenery" src="../assets/images/bus-stop.png" alt="">
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+
+</html>

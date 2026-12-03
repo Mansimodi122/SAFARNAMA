@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Safarnama</title>
+  <link rel="icon" href="assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body data-page="login">
+  <div class="page login-page">
+    <header class="header"></header>
+    <div class="swoosh"></div>
+    <main class="login-main">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Travel Smarter.<br>Journey <em>Simpler.</em></h1>
+          <p>Plan your rural bus, Rapido, auto and walking journey in one place — with live parent tracking.</p>
+          <ul class="perks">
+            <li><i data-icon="shield"></i>Safe &amp; Secure</li>
+            <li><i data-icon="rupee"></i>Budget Friendly</li>
+            <li><i data-icon="pin"></i>Smart Routes</li>
+          </ul>
+        </div>
+        <img class="hero-art" src="assets/images/hero-road.png" alt="Bus on a rural road">
+      </section>
+
+      <form class="login-card" id="loginForm" novalidate>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-mode="login">Login</button>
+          <button type="button" class="auth-tab" data-mode="register">Create Account</button>
+        </div>
+        <h2 id="authTitle">Login to Safarnama</h2>
+        <p class="welcome" id="authWelcome">Welcome back! 👋</p>
+
+        <div id="registerFields" hidden>
+          <div class="role-toggle">
+            <label><input type="radio" name="role" value="student" checked> Student / Traveler</label>
+            <label><input type="radio" name="role" value="parent"> Parent / Guardian</label>
+          </div>
+          <div class="field" data-icon="user">
+            <div><label for="fullName">Full Name</label><input id="fullName" placeholder="e.g. Harshit"></div>
+          </div>
+          <div class="field" id="studentLinkField" data-icon="shield" hidden>
+            <div><label for="studentLinkCode">Student Link Code (optional)</label><input id="studentLinkCode"
+                placeholder="e.g. SFR-1024 or username"></div>
+          </div>
+        </div>
+
+        <div class="field" data-icon="user">
+          <div><label for="username">Username</label><input id="username" autocomplete="username"
+              placeholder="Enter username"></div>
+        </div>
+        <div class="field" data-icon="lock">
+          <div><label for="password">Password</label><input id="password" type="password"
+              autocomplete="current-password" placeholder="Enter password"></div>
+        </div>
+
+        <div class="row" id="loginOptions">
+          <label><input type="checkbox" id="remember"> Remember me</label>
+          <button type="button" class="link" id="forgot">Forgot password?</button>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="btn btn-primary wide" id="submitBtn" type="submit">Login →</button>
+        <div class="or">or</div>
+        <button class="btn guest wide" type="button" id="guest">Continue as Guest</button>
+        <p class="demo-hint">Demo Student: <code>mansi</code> / <code>student123</code> &bull; Parent:
+          <code>parent_harshit</code> / <code>parent123</code>
+        </p>
+      </form>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

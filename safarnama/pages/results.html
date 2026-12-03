@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routes | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/results.css">
+</head>
+<body data-page="results">
+  <div class="page">
+    <header class="header"></header>
+    <main class="container">
+      <a class="back" id="back" href="search.html" data-icon="back">Back to Search</a>
+      <div class="title-row">
+        <div><h1 id="title"></h1><p class="sub">Here are the best options for your journey</p></div>
+        <span class="updated" id="updated"></span>
+      </div>
+      <div class="tabs">
+          <button type="button" class="tab active" data-type="all">All Routes</button>
+          <button type="button" class="tab" data-type="bus" data-icon="bus">Bus</button>
+          <button type="button" class="tab" data-type="auto" data-icon="auto">Auto</button>
+          <button type="button" class="tab" data-type="cab" data-icon="cab">Cab</button>
+          <button type="button" class="tab" data-type="walk" data-icon="walk">Walk + Auto</button>
+          </div>
+      <div class="layout">
+        <section class="list" id="list"></section>
+        <aside>
+          <div class="side"><div class="side-head">Your Journey Preferences <a id="edit" href="search.html">Edit</a></div><ul id="prefList"></ul></div>
+          <div class="side safe" data-icon="shield"><div><strong>Safe &amp; Verified Routes</strong><p>All routes are sourced from trusted transport data.</p></div></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

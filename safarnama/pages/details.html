@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Details | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/details.css">
+</head>
+<body data-page="details">
+  <div class="page">
+    <header class="header"></header>
+    <main class="details">
+      <section>
+        <a class="back" id="back" href="results.html" data-icon="back">Back to Results</a>
+        <div class="title-row"><h1>Route Details</h1><span class="badge" id="badge">★ Recommended</span></div>
+        <div class="panel"><div class="stats" id="stats"></div><ol class="timeline" id="timeline"></ol></div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="start" data-icon="play">Start Journey</button>
+          <button class="btn btn-outline" type="button" id="bookBtn">Book Ticket / Ride</button>
+          <button class="btn btn-outline" type="button" id="save">Save Route</button>
+        </div>
+
+        <div class="live-box" id="liveBox" hidden>
+          <div class="live-head">
+            <span class="live-dot"></span>
+            <div>
+              <strong>Live Parent Tracking Active</strong>
+              <p>Share Code: <code id="trackingCode"></code> • <span id="tripProgress">0% complete</span></p>
+            </div>
+          </div>
+          <p class="live-status" id="tripCheckpoint"></p>
+          <div class="live-actions">
+            <button type="button" class="btn-sm" id="simulateStepBtn">Simulate Next Stop (+20%)</button>
+            <button type="button" class="btn-sm" id="sendGpsBtn">Share My GPS</button>
+            <button type="button" class="btn-sm success" id="completeTripBtn">I Reached Safely ✓</button>
+            <button type="button" class="btn-sm danger" id="sosBtn">SOS Alert</button>
+          </div>
+          <div class="live-links">
+            <a id="openTrackerLink" href="track.html" class="link-inline">Open Parent Tracker Map →</a>
+            <button type="button" id="copyShareBtn" class="link-inline">Copy Tracking Link</button>
+          </div>
+        </div>
+
+        <div class="checklist-panel" id="checklistPanel" hidden>
+          <h3>First-Time Traveler Safety Guide</h3>
+          <ul id="checklist"></ul>
+        </div>
+      </section>
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div class="map-provider" id="mapProvider"></div>
+        <div class="zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button></div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/details.js"></script>
+</body>
+</html>
