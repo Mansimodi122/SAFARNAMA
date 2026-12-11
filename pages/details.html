@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Details &amp; Booking | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/details.css">
+</head>
+<body data-page="details">
+  <div class="page">
+    <header class="header"></header>
+    <main class="details">
+      <section class="details-left">
+        <a class="back" id="back" href="results.html" data-icon="back" data-i18n="back_results">Back to Results</a>
+        <div class="title-row">
+          <div>
+            <h1 id="routeHeading">Route Details</h1>
+            <p class="route-sub" id="routeSub"></p>
+          </div>
+          <span class="badge" id="badge" hidden>★ Best Pick</span>
+        </div>
+
+        <div class="date-strip">
+          <label for="tripTravelDate">Date:</label>
+          <input type="date" id="tripTravelDate">
+          <span class="price-pill" id="overallPriceStatus">Estimated</span>
+        </div>
+
+        <div class="panel">
+          <div class="stats" id="stats"></div>
+          <div class="journey-package" id="journeyPackage" aria-live="polite"></div>
+
+          <div class="detail-tabs" role="tablist">
+            <button type="button" class="detail-tab active" data-panel="routePanel" data-i18n="tab_route_book">Route &amp; Book</button>
+            <button type="button" class="detail-tab" data-panel="trackPanel" data-i18n="tab_live_track">Live Track</button>
+            <button type="button" class="detail-tab" data-panel="tipsPanel" data-i18n="tab_tips">Tips</button>
+          </div>
+
+          <div id="routePanel" class="tab-panel">
+            <div class="booking-hub" id="bookingHub" hidden>
+              <div class="booking-hub-head">
+                <strong data-i18n="book_partner_sites">Book on Partner Sites</strong>
+                <div class="hub-head-actions">
+                  <button type="button" class="btn-best-pricing" id="toggleBestPricingBtn">★ <span data-i18n="btn_best_pricing">Best Pricing</span></button>
+                  <button type="button" class="btn-mini" id="bookBtn" data-i18n="btn_save_plan">Save Trip Plan</button>
+                </div>
+              </div>
+              <div class="booking-buttons" id="bookingButtons"></div>
+              <div class="best-pricing-box" id="bestPricingBox" hidden></div>
+            </div>
+            <ol class="timeline" id="timeline"></ol>
+          </div>
+
+          <div id="trackPanel" class="tab-panel" hidden>
+            <div class="track-prompt" id="trackPrompt">
+              <p>Share real-time location or check-ins with linked parents.</p>
+            </div>
+            <div class="live-box" id="liveBox" hidden>
+              <div class="live-head">
+                <span class="live-dot" id="liveDot"></span>
+                <div>
+                  <strong>Live Tracking <span class="source-badge" id="locationSourceBadge">START</span></strong>
+                  <p>Code: <code id="trackingCode"></code> • <span id="tripProgress">0%</span></p>
+                </div>
+              </div>
+              <label class="consent-row">
+                <input type="checkbox" id="shareParentConsent" checked>
+                <span>Share live updates with linked parents</span>
+              </label>
+              <p class="live-status" id="tripCheckpoint"></p>
+              <div class="live-actions">
+                <button type="button" class="btn-sm" id="sendGpsBtn">Start GPS</button>
+                <button type="button" class="btn-sm danger" id="stopTrackingBtn">Stop</button>
+                <button type="button" class="btn-sm" id="manualLocToggleBtn">Check-in</button>
+                <button type="button" class="btn-sm" id="simulateStepBtn">Demo Step</button>
+                <button type="button" class="btn-sm success" id="completeTripBtn">Arrived ✓</button>
+                <button type="button" class="btn-sm danger" id="sosBtn">SOS</button>
+              </div>
+              <form class="manual-loc-form" id="manualLocForm" hidden>
+                <input id="manualPlaceInput" placeholder="Stop/place or lat,lng" autocomplete="off">
+                <button type="submit" class="btn-sm">Update</button>
+              </form>
+              <div class="live-links">
+                <a id="openTrackerLink" href="track.html" class="link-inline">Parent Map →</a>
+                <button type="button" id="copyShareBtn" class="link-inline">Copy Link</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tipsPanel" class="tab-panel" hidden>
+            <div class="checklist-panel" id="checklistPanel">
+              <ul id="checklist"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="start" data-icon="play"><span data-i18n="btn_start_track">Start Live Track</span></button>
+          <a class="btn btn-outline" id="externalBookLink" target="_blank" rel="noopener noreferrer" hidden>Book Now ↗</a>
+          <button class="btn btn-outline" type="button" id="save">Save</button>
+        </div>
+      </section>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div class="map-provider" id="mapProvider"></div>
+        <div class="zoom"><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button></div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/details.js"></script>
+</body>
+</html>

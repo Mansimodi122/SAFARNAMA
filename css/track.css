@@ -1,0 +1,91 @@
+.track-main { padding-bottom: 48px; }
+.track-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 12px 0 26px; }
+.track-head h1 { font-size: 34px; letter-spacing: -.6px; }
+.sub { color: var(--muted); margin-top: 6px; font-size: 16px; }
+.muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.code-form { display: flex; gap: 10px; background: var(--card); border: 1px solid var(--line); padding: 8px; border-radius: 14px; box-shadow: var(--shadow); }
+.code-form input { border: 0; background: transparent; padding: 8px 12px; min-width: 240px; outline: 0; font-weight: 600; }
+.code-form .btn { padding: 11px 20px; }
+
+.track-grid { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+.track-sidebar { display: grid; gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+.card h2 { font-size: 18px; margin-bottom: 8px; }
+.card h3 { font-size: 16px; margin-bottom: 12px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-head h2 { margin: 0; }
+.refresh-btn { color: var(--orange); font-weight: 600; font-size: 13px; text-decoration: underline; }
+
+.code-banner { margin-top: 14px; background: var(--orange-soft); border: 1px dashed var(--orange); border-radius: 12px; padding: 14px; display: grid; gap: 4px; }
+.code-banner span { font-size: 12px; font-weight: 600; color: var(--orange-dark); }
+.code-banner strong { font-size: 24px; letter-spacing: 1px; color: var(--ink); }
+.code-banner small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+.link-form { margin-top: 14px; display: grid; gap: 8px; }
+.link-form label { font-size: 13px; font-weight: 600; }
+.link-row { display: flex; gap: 8px; }
+.link-row input { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; font-size: 14px; outline: 0; }
+.btn-sm-pad { padding: 9px 16px; font-size: 14px; }
+
+.linked-list { margin-top: 14px; display: grid; gap: 8px; }
+.linked-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.linked-item strong { display: block; font-size: 14px; }
+
+.trips-list { display: grid; gap: 10px; }
+.trip-item { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; transition: border-color .15s; }
+.trip-item:hover, .trip-item.active { border-color: var(--orange); background: #fffbf7; }
+.trip-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.trip-item strong { font-size: 14px; }
+.trip-item small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #e3f5e6; color: #167a34; }
+.pill.completed { background: #e6eefb; color: #1d4ed8; }
+.pill.sos { background: #fde8e8; color: #c62828; }
+.pill.source-pill { background: #f3ece5; color: #5b514a; margin-left: 4px; }
+.pill.source-pill.source-gps { background: #e3f5e6; color: #167a34; }
+.pill.source-pill.source-simulated { background: #f3e8ff; color: #6d28d9; }
+.pill.source-pill.source-manual { background: #e6eefb; color: #1d4ed8; }
+.log-source { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 99px; background: #f3ece5; color: #5b514a; margin-left: 6px; }
+
+.track-stage { display: grid; gap: 18px; }
+.status-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.progress-ring { text-align: right; }
+.progress-ring strong { display: block; font-size: 24px; color: var(--orange); }
+.progress-ring small { font-size: 12px; color: var(--muted); }
+.progress-bar { height: 10px; background: #efe4da; border-radius: 99px; overflow: hidden; margin: 14px 0 10px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--green)); width: 0%; transition: width .35s ease; }
+.checkpoint-now { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+.stage-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctrl-btn { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+.ctrl-btn.ok { background: var(--green); color: #fff; border-color: var(--green); }
+.ctrl-btn.warn { background: #d32f2f; color: #fff; border-color: #d32f2f; }
+
+.map-box { position: relative; height: 460px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #e4efd9; box-shadow: var(--shadow); }
+#trackMap { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-empty { position: relative; z-index: 5; height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); font-weight: 500; background: rgba(253, 243, 234, .85); }
+
+.checkpoint-log { list-style: none; display: grid; gap: 10px; max-height: 220px; overflow-y: auto; }
+.checkpoint-log li { font-size: 13px; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; display: flex; justify-content: space-between; gap: 12px; }
+.checkpoint-log span { color: var(--muted); white-space: nowrap; font-size: 12px; }
+
+.notif-item { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: grid; gap: 4px; }
+.notif-item.unread { border-color: var(--orange); background: #fffaf4; }
+.notif-item.sos { border-color: #ef4444; background: #fef2f2; }
+.notif-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.notif-item p { margin: 0; color: var(--ink); line-height: 1.4; }
+
+@media (max-width: 980px) {
+  .track-grid { grid-template-columns: 1fr; }
+  .code-form { width: 100%; }
+  .code-form input { min-width: 0; flex: 1; }
+}
+
+@media (max-width: 640px) {
+  .track-head h1 { font-size: 24px; }
+  .code-form { flex-wrap: wrap; }
+  .code-form .btn { width: 100%; }
+  .link-row { flex-wrap: wrap; }
+  .link-row .btn { width: 100%; }
+  .map-box { height: 320px; }
+}

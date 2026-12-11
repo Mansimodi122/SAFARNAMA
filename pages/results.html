@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routes | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/results.css">
+</head>
+<body data-page="results">
+  <div class="page">
+    <header class="header"></header>
+    <main class="container">
+      <a class="back" id="back" href="search.html" data-icon="back" data-i18n="back_search">Change Search</a>
+      <div class="title-row">
+        <div>
+          <h1 id="title">Finding Routes…</h1>
+          <p class="sub" id="subtitle">Compare estimated fares, timings, and book directly</p>
+        </div>
+        <div class="title-actions">
+          <button type="button" class="best-pricing-cta" id="openBestPricingBtn" hidden>★ <span data-i18n="btn_best_pricing">Best Pricing</span></button>
+          <span class="updated" id="updated">Loading…</span>
+        </div>
+      </div>
+
+      <div class="notice-banner" id="warningsBanner" hidden></div>
+
+      <div class="tabs-bar">
+        <div class="tabs">
+          <button type="button" class="tab active" data-type="all" data-i18n="tab_all">All</button>
+          <button type="button" class="tab" data-type="bus" data-icon="bus"><span data-i18n="tab_bus">Bus</span></button>
+          <button type="button" class="tab" data-type="train" data-icon="train"><span data-i18n="tab_train">Train</span></button>
+          <button type="button" class="tab" data-type="auto" data-icon="auto"><span data-i18n="tab_auto">Auto</span></button>
+          <button type="button" class="tab" data-type="cab" data-icon="cab"><span data-i18n="tab_cab">Cab</span></button>
+          <button type="button" class="tab" data-type="walk" data-icon="walk"><span data-i18n="tab_walk">Walk + Auto</span></button>
+        </div>
+        <div class="pref-switch">
+          <button type="button" class="pref-btn" data-pref="cheapest" data-i18n="pref_cheapest">Cheapest</button>
+          <button type="button" class="pref-btn" data-pref="balanced" data-i18n="pref_balanced">Balanced</button>
+          <button type="button" class="pref-btn" data-pref="fastest" data-i18n="pref_fastest">Fastest</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="list" id="list"></section>
+        <aside>
+          <div class="side best-side" id="bestPriceSideCard" hidden>
+            <div class="side-head"><span>★ <span data-i18n="btn_best_pricing">Best Pricing</span></span></div>
+            <p class="best-side-text" id="bestPriceSummary"></p>
+            <button type="button" class="btn btn-primary wide-btn" id="sideBestPriceBtn">Compare All Apps →</button>
+          </div>
+          <div class="side">
+            <div class="side-head">Preferences <a id="edit" href="search.html">Edit</a></div>
+            <ul id="prefList"></ul>
+          </div>
+          <div class="side safe" data-icon="shield">
+            <div>
+              <strong>Direct Platform Booking</strong>
+              <p>Tap <b>Book</b> or <b>Best Pricing</b> to compare &amp; open redBus, IRCTC, Rapido, Uber, or Ola.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Booking / Best Pricing Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Book Your Journey</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

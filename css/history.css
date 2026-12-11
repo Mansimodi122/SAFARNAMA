@@ -1,0 +1,39 @@
+.history-main { padding-bottom: 48px; }
+.history-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 12px 0 26px; }
+.history-head h1 { font-size: 34px; letter-spacing: -.6px; }
+.sub { color: var(--muted); margin-top: 6px; font-size: 16px; }
+.muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.calendar-bar { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); padding: 10px 14px; border-radius: 14px; box-shadow: var(--shadow); font-size: 14px; font-weight: 600; }
+.calendar-bar input { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fff; }
+.btn-sm-pad { padding: 8px 14px; font-size: 13px; }
+
+.history-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+.card h2 { font-size: 18px; margin-bottom: 14px; }
+.item-list { display: grid; gap: 12px; }
+.hist-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+.hist-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hist-meta { font-size: 13px; color: var(--muted); }
+.hist-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #e3f5e6; color: #167a34; }
+.pill.completed { background: #e6eefb; color: #1d4ed8; }
+.pill.sos { background: #fde8e8; color: #c62828; }
+
+.link-inline { color: var(--orange-dark); text-decoration: underline; font-size: 13px; font-weight: 600; }
+.inline-date { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 12px; }
+.btn-mini { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+.btn-mini.warn { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+.btn-mini.danger { color: #c62828; border-color: #fecaca; background: #fef2f2; }
+
+@media (max-width: 900px) {
+  .history-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .history-head h1 { font-size: 24px; }
+  .calendar-bar { width: 100%; flex-wrap: wrap; }
+  .calendar-bar input { flex: 1; min-width: 140px; }
+  .hist-top { flex-wrap: wrap; }
+}

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.git
+.vscode
+data/*.db
+data/*.db-wal
+data/*.db-shm
+tests
+infra
+node_modules
+npm-debug.log

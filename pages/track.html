@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Parent Tracking | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/track.css">
+</head>
+<body data-page="track">
+  <div class="page">
+    <header class="header"></header>
+    <main class="container track-main">
+      <div class="track-head">
+        <div>
+          <h1 data-i18n="track_title">Live Journey &amp; Parent Tracking</h1>
+          <p class="sub">Parents can log in to watch their student's live route, checkpoints, and safe arrival.</p>
+        </div>
+        <form class="code-form" id="codeForm">
+          <input id="codeInput" placeholder="Enter Trip Code (e.g. TRIP-1234AB)" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Track Code</button>
+        </form>
+      </div>
+
+      <div class="track-grid">
+        <section class="track-sidebar">
+          <div class="card" id="accountCard">
+            <h2 id="accountTitle">Account Tracking Status</h2>
+            <p id="accountSubtitle" class="muted">Log in as a Parent or Student to see linked journeys automatically.</p>
+
+            <div id="studentCodeBanner" class="code-banner" hidden>
+              <span>Your Parent Link Code</span>
+              <strong id="myLinkCode"></strong>
+              <small>Share this code with your parents so they can track all your trips automatically after logging in.</small>
+            </div>
+
+            <form id="linkStudentForm" class="link-form" hidden>
+              <label for="studentIdentifier">Link a Student Account</label>
+              <div class="link-row">
+                <input id="studentIdentifier" placeholder="Student Link Code (e.g. SFR-1024)">
+                <button class="btn btn-primary btn-sm-pad" type="submit">Link</button>
+              </div>
+            </form>
+
+            <div id="linkedList" class="linked-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Active &amp; Recent Trips</h2>
+              <button type="button" class="refresh-btn" id="refreshBtn">Refresh</button>
+            </div>
+            <div id="tripsList" class="trips-list">
+              <p class="muted">No active trips selected yet. Start a journey from Route Details or enter a Trip Code above.</p>
+            </div>
+          </div>
+
+          <div class="card" id="notificationsCard" hidden>
+            <div class="card-head">
+              <h2>Safety Alerts <span class="pill" id="unreadNotifBadge">0</span></h2>
+              <button type="button" class="refresh-btn" id="markAllReadBtn">Mark All Read</button>
+            </div>
+            <div id="notificationsList" class="trips-list"></div>
+          </div>
+        </section>
+
+        <section class="track-stage">
+          <div class="card status-card" id="activeTripCard" hidden>
+            <div class="status-top">
+              <div>
+                <span class="pill" id="tripStatusPill">ACTIVE</span>
+                <span class="pill source-pill" id="tripSourcePill">START</span>
+                <h2 id="tripRouteTitle"></h2>
+                <p class="muted" id="tripTravelerMeta"></p>
+              </div>
+              <div class="progress-ring">
+                <strong id="tripPctLabel">0%</strong>
+                <small>Progress</small>
+              </div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="tripProgressBar"></div></div>
+            <p class="checkpoint-now" id="tripLastCheckpoint"></p>
+            <div class="stage-controls" id="stageControls">
+              <button type="button" class="ctrl-btn" id="trackGpsBtn">Share Browser GPS</button>
+              <button type="button" class="ctrl-btn warn" id="trackStopBtn">Stop Tracking</button>
+              <button type="button" class="ctrl-btn" id="trackSimulateBtn">Demo Step (Simulated)</button>
+              <button type="button" class="ctrl-btn ok" id="trackCompleteBtn">Mark Arrived Safely ✓</button>
+              <button type="button" class="ctrl-btn warn" id="trackSosBtn">SOS Alert</button>
+            </div>
+          </div>
+
+          <div class="map-box">
+            <div id="trackMap"></div>
+            <div class="map-empty" id="mapEmpty">Select a trip or enter a Trip Tracking Code to view live location on the map.</div>
+          </div>
+
+          <div class="card" id="historyCard" hidden>
+            <h3>Live Checkpoint Log</h3>
+            <ul id="checkpointLog" class="checkpoint-log"></ul>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/track.js"></script>
+</body>
+</html>

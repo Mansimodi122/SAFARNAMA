@@ -1,0 +1,18 @@
+aws_region     = "ap-south-1"
+name_prefix    = "safarnama"
+image_tag      = "release-1"
+certificate_arn = "arn:aws:acm:REGION:ACCOUNT_ID:certificate/REPLACE_ME"
+allowed_origins = "https://your-app-domain.example"
+
+# Store each value in AWS Secrets Manager first. This map contains secret ARNs, not secret values.
+app_secrets = {
+  SESSION_SECRET = "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:safarnama-session-secret-REPLACE_ME"
+  # GOOGLE_MAPS_API_KEY = "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:maps-key-REPLACE_ME"
+  # REDBUS_API_URL     = "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:redbus-url-REPLACE_ME"
+  # REDBUS_API_KEY     = "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:redbus-key-REPLACE_ME"
+}
+
+# Required: import a consistent, closed SQLite snapshot through a private S3 object on first boot.
+# Do not point this at the live local database or include a public S3 URL.
+initial_database_s3_uri        = "s3://PRIVATE_BUCKET/safarnama/safarnama.db"
+initial_database_s3_object_arn = "arn:aws:s3:::PRIVATE_BUCKET/safarnama/safarnama.db"

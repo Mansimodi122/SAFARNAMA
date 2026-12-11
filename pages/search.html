@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Your Journey | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/search.css">
+</head>
+
+<body data-page="home">
+  <div class="page">
+    <header class="header"></header>
+    <main class="search-main">
+      <svg class="trail" viewBox="0 0 360 140" fill="none">
+        <path d="M0 120C90 150 150 60 230 90S320 80 335 45" stroke="currentColor" stroke-width="3"
+          stroke-dasharray="9 9" />
+        <path fill="#fb6a0a"
+          d="M338 4a16 16 0 0 0-16 16c0 12 16 26 16 26s16-14 16-26a16 16 0 0 0-16-16zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z" />
+      </svg>
+      <img class="bus-art" src="../assets/images/bus.png" alt="">
+      <div class="container">
+        <h1 data-i18n="search_title">Plan &amp; Book Your Journey</h1>
+        <p class="sub" data-i18n="search_sub">Compare Bus, Train, Rapido, Auto &amp; Cab options in one click</p>
+
+        <form class="journey-builder" id="searchForm">
+          <div class="journey-topline">
+            <div class="topline-meta">
+              <span class="builder-badge" id="planModeBadge" data-i18n="quick_mode">Quick Route Search</span>
+              <strong id="stopCount">2 stops</strong>
+            </div>
+            <div class="topline-actions">
+              <button type="button" class="mini-action" id="swapEnds" title="Swap Pickup & Destination">⇄ <span data-i18n="btn_swap">Swap</span></button>
+              <button type="button" class="add-stop" id="addStop"><span>+</span> <span data-i18n="btn_add_stop">Add Stop</span></button>
+            </div>
+          </div>
+
+          <div class="waypoint-list" id="waypointList"></div>
+
+          <div class="builder-footer">
+            <div class="footer-controls">
+              <div class="date-field" data-icon="clock">
+                <div><label for="travelDate" data-i18n="label_travel_date">Travel Date</label><input id="travelDate" type="date"></div>
+              </div>
+              <div class="pref-pills" id="prefPills">
+                <button type="button" class="pref-pill active" data-pref="cheapest" data-i18n="pref_cheapest">Cheapest</button>
+                <button type="button" class="pref-pill" data-pref="balanced" data-i18n="pref_balanced">Balanced</button>
+                <button type="button" class="pref-pill" data-pref="fastest" data-i18n="pref_fastest">Fastest</button>
+              </div>
+            </div>
+            <button class="btn btn-primary generate-btn" id="submitSearchBtn" type="submit" data-i18n="btn_find_routes">Find Routes &amp; Book →</button>
+          </div>
+        </form>
+
+        <datalist id="places"></datalist>
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <div class="popular-row">
+          <span class="popular-label" data-i18n="quick_try">Quick Try:</span>
+          <div class="chips">
+            <button type="button" class="chip" data-from="Jabalpur" data-to="Bhedaghat">Jabalpur → Bhedaghat</button>
+            <button type="button" class="chip" data-from="Bhawarkuan, Indore" data-to="Khargone">Bhawarkuan, Indore → Khargone</button>
+            <button type="button" class="chip" data-from="Indore" data-to="Kasrawad">Indore → Kasrawad</button>
+            <button type="button" class="chip" data-from="Indore" data-to="Maheshwar">Indore → Maheshwar</button>
+            <button type="button" class="chip" data-from="Indore" data-to="Dewas">Indore → Dewas</button>
+          </div>
+        </div>
+      </div>
+      <img class="scenery" src="../assets/images/bus-stop.png" alt="">
+    </main>
+  </div>
+  <script src="../js/data.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+
+</html>

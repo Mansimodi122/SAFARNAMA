@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Trips &amp; Calendar | Safarnama</title>
+  <link rel="icon" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/history.css">
+</head>
+<body data-page="history">
+  <div class="page">
+    <header class="header"></header>
+    <main class="container history-main">
+      <div class="history-head">
+        <div>
+          <h1 data-i18n="history_title">My Trips, Calendar &amp; Bookings</h1>
+          <p class="sub" id="historySubtitle">View upcoming/past journeys, saved routes, and planned booking records.</p>
+        </div>
+        <div class="calendar-bar">
+          <label for="historyDateFilter">Filter by Date:</label>
+          <input type="date" id="historyDateFilter">
+          <button type="button" class="btn btn-outline btn-sm-pad" id="clearDateBtn">All Dates</button>
+        </div>
+      </div>
+
+      <div id="guestNotice" class="info-card" hidden>
+        <h2>Login Required</h2>
+        <p>Please <a href="../index.html" class="link-inline">log in to your Student or Parent account</a> to view your trip calendar, saved routes, and booking history.</p>
+      </div>
+
+      <div id="historyContent" class="history-grid" hidden>
+        <section class="card">
+          <h2>Upcoming &amp; Active Trips</h2>
+          <div id="upcomingTripsList" class="item-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Past / Completed Trips</h2>
+          <div id="pastTripsList" class="item-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Saved Routes</h2>
+          <div id="savedRoutesList" class="item-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Booking &amp; External Ticket Records</h2>
+          <div id="bookingsList" class="item-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>
