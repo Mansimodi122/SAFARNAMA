@@ -83,7 +83,7 @@ export function createAppServer({ dbPath, onPasswordReset, corsConfig, rateLimit
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT_DIR, "server.js");
 if (isMain) {
   const server = createAppServer();
-  server.listen(config.port, () => {
+  server.listen(config.port, "0.0.0.0", () => {
     console.log(`Safarnama server running at http://localhost:${config.port}`);
     console.log(
       `Google Maps API: ${config.googleMapsApiKey ? "ENABLED" : "Fallback (OpenStreetMap + OSRM + Rural Hub Index)"}`
